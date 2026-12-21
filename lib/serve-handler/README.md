@@ -266,6 +266,8 @@ Similar to rewrite and redirect rules, an `engine` attribute is used to determin
 
 A `command` attribute holds a string with the command-line instruction to execute. The current working directory is normalized to the directory containing the file. The special token `{{source}}` in the `command` string will be interpolated to the absolute file path using the native directory separator and enclosed by double quotes.
 
+An optional `shell` attribute holds a boolean flag that can allow `command` to execute in a shell.
+
 An optional `env` attribute holds an object to define environment variable key/value pairs that should exist during execution.
 
 For example:
@@ -277,24 +279,28 @@ For example:
       "engine":        "glob",
       "source":        "**/cgi-bin/**/*.pl",
       "command":       "perl {{source}}",
+      "shell":         false,
       "env":           { "PATH": "C:/PortableApps/perl/5.10.1" }
     },
     {
       "engine":        "glob",
       "source":        "**/cgi-bin/**/*.php",
       "command":       "php {{source}}",
+      "shell":         false,
       "env":           { "PATH": "C:/PortableApps/php/8.0.0" }
     },
     {
       "engine":        "glob",
       "source":        "**/cgi-bin/**/*.sh",
       "command":       "bash --noprofile --norc --noediting {{source}}",
+      "shell":         false,
       "env":           { "PATH": "C:/PortableApps/PortableGit/2.16.2/bin" }
     },
     {
       "engine":        "glob",
       "source":        "**/cgi-bin/**/*.bat",
-      "command":       "cmd.exe /c {{source}}"
+      "command":       "cmd.exe /c {{source}}",
+      "shell":         false
     }
   ],
 

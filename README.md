@@ -97,6 +97,41 @@ Static file serving and directory listing
           - pattern to compare with the absolute file path for a file that exists and will otherwise be served
         * (string) `command`
           - the command-line instruction to execute
+        * (boolean | string) `shell`
+          - determines whether `command` is executed [in a shell](https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback)
+          - if assigned a non-empty string value:
+            * evaluated as `true`
+            * the string value is used to specify an alternate shell
+          - if `true`:
+            * command substitution can occur in shells that support this feature, which has **IMPORTANT** security implications
+              - interpolation of the special `command` tokens `{{source}}` and `{{req-url}}` replaces the tokens with values from the network request
+              - these values can contain embedded commands that a normal Linux shell would execute
+              - for example:
+                ```text
+                # serve.json config file:
+                {"cgiBin": [{"engine": "text", "exact": false, "source": "/cgi", "command": "echo {{req-url}}", "shell": true}]}
+
+                # ensure that /cgi file exists:
+                touch /path/to/www-root/cgi
+
+                # serve startup:
+                serve --listen 80 --config serve.json /path/to/www-root
+
+                # serve request:
+                curl "http://localhost/cgi?user=$(whoami)"
+
+                # serve response:
+                "/cgi?user=root"
+                ```
+              - notes:
+                * `{{source}}` is the absolute path to a file that must exist
+                  - unless a directory or file name in this path includes an embedded command, this token should always be safe to use
+                * `{{req-url}}` is the requested pathname + querystring
+                  - the pathname must resolve to a file that exists, which limits its potential for abuse
+                  - the querystring is _very_ dangerous!
+                    * it can include any user-defined value
+                    * the previous example illustrates its hazard
+          - default: `true` on Windows, `false` otherwise
         * (object) `env`
           - an optional key/value map for environment variables that should exist during execution
       - usage:
