@@ -121,7 +121,7 @@ Static file serving and directory listing
                 curl "http://localhost/cgi?user=$(whoami)"
 
                 # serve response:
-                "/cgi?user=root"
+                /cgi?user=root
                 ```
               - notes:
                 * `{{source}}` is the absolute path to a file that must exist
