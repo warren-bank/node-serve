@@ -117,10 +117,19 @@ Static file serving and directory listing
                 # serve startup:
                 serve --listen 80 --config serve.json /path/to/www-root
 
-                # serve request:
-                curl "http://localhost/cgi?user=$(whoami)"
+                # serve request URL:
+                http://localhost/cgi?user=$(whoami)
 
-                # serve response:
+                # serve request in Windows cmd shell:
+                curl --silent "http://localhost/cgi?user=$(whoami)"
+
+                # serve request in Bash shell:
+                curl --silent "http://localhost/cgi?user=\$(whoami)"
+
+                # serve response in Windows:
+                "/cgi?user=$(whoami)"
+
+                # serve response in Linux:
                 /cgi?user=root
                 ```
               - notes:
